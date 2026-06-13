@@ -1,0 +1,22 @@
+import socket
+import time
+# Configuración del broadcast
+RED_1= "172.18.255.255"
+RED_2= "172.19.255.255"
+PORT = 5005
+
+# Crear socket UDP
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+
+while True:
+    mensaje_red1 = "[RED 1] ¡Bienvenidos a la estación de radio UDP!"
+    mensaje_red2 = "[RED 2] ¡Bienvenidos a la estación de radio UDP!"
+    
+    sock.sendto(mensaje_red1.encode('utf-8'), (RED_1, PORT))
+    print(f"Mensaje enviado a RED 1: {mensaje_red1}")
+    
+    sock.sendto(mensaje_red2.encode('utf-8'), (RED_2, PORT))
+    print(f"Mensaje enviado a RED 2: {mensaje_red2}")
+    
+    time.sleep(5) # Enviar cada 5 segundos

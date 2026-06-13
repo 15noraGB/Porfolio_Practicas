@@ -1,0 +1,10 @@
+import socket
+PORT = 5005
+
+# Crear socket UDP
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+sock.bind(("", PORT))
+print(f"Escuchando en el puerto {PORT}")
+while True:
+    data, addr = sock.recvfrom(1024)
+    print(f"Mensaje recibido de {addr}: {data.decode('utf-8')}")
